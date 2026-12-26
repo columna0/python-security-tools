@@ -1,82 +1,46 @@
 # python-security-tools
 
-A collection of 11 Python scripts created, adapted, and tested during cybersecurity lab sessions and study exercises across network scanning, MITM/spoofing, traffic inspection, web checks, and OSINT.
+A student cybersecurity portfolio repository of 11 Python scripts collected, adapted, and documented during coursework and lab exercises (including guided sessions at U-Study IT Academy). Built as an honest record of hands-on learning for a Türkiye Bursları application rather than a production security suite.
 
----
+## Project Overview
 
-## Overview
+This repository brings together study scripts across ARP discovery, spoofing/detection pairs, packet inspection, web crawling/scanning, IP representation utilities, OSINT CLI tooling, and exploit-research study. Several files are work-in-progress or tutorial-derived scripts containing syntax, logic, or environment-specific bugs, and **not all files have been verified as tested end-to-end**.
 
-These scripts were built and run in isolated lab environments to practice how network protocols behave, how packets and traffic can be inspected or modified, how basic web security checks work, and how CLI reconnaissance scripts operate.
+### Scripts Snapshot
 
----
+* **`net_scan.py`** — Scapy ARP host/MAC scanner hardcoding `192.168.1.1/24`.
+* **`ARP_spoof.py`** — Scapy bidirectional ARP cache-poisoning script hardcoding `172.20.10.2` and `172.20.10.1`, with restore logic on `KeyboardInterrupt`.
+* **`detector_arp_spoof.py`** — Scapy ARP-reply monitor hardcoding `wlan0` that flags MAC mismatches via `get_mac()`.
+* **`dns_spoof.py`** — `NetfilterQueue` + Scapy DNS response spoofer hardcoding `www.freeversions.ru.` and `8.8.8.8` (note: `packet.accept()` sits inside the `if` block, so non-matching packets are not explicitly accepted there).
+* **`replace_download.py`** — `NetfilterQueue` HTTP `.rar` response-replacement draft; contains bugs/placeholders (`scapy.TSP` typo, `Loaction` header typo, unused `set_load` text argument, and a hardcoded external redirect URL).
+* **`packet_sniffer.py`** — Scapy HTTP request and raw-payload sniffer hardcoding `wlan0`.
+* **`ipfuscator.py`** — IPv4 decimal, hex, octal, and padded/randomized formatting CLI carrying upstream attribution.
+* **`scanner.py`** — Link/form crawler and reflected-XSS check class; contains syntax and runtime defects (`request` import typo, `pattern:` syntax, `parsed html`, variable ordering in `run_scanner`, and `crawl` recursion gated inside `#` check).
+* **`vulnerability_scanner.py`** — Runner script importing `scanner`; contains placeholder/typo target (`exapmle.com`) and sample credentials.
+* **`blackbird.py`** — Upstream CLI OSINT entry script with minor argument/guard edits and Russian comments; core submodules (`src/config.py`, `modules/*`) are not included in this snapshot.
+* **`lab_helper.py`** — CLI script containing a CVE-2024-34102 (Magento/Adobe Commerce XML entity injection) PoC structure with embedded banner credit; contains syntax defects (`parse_args()` line join, `if name == "main":`).
 
-## Scripts & Modules
+## My Contribution
 
-### Network & MITM / Spoofing
-- **`net_scan.py`**     -      Discovers active hosts and MAC addresses on a local network using ARP.
-- **`ARP_spoof.py`** —          Sends ARP replies to test ARP cache poisoning in a lab network.
-- **`detector_arp_spoof.py`** — Monitors ARP traffic for signs of spoofing or MAC mismatches.
-- **`dns_spoof.py`**     -      Intercepts queued packets and crafts spoofed DNS responses in lab tests.
-- **`replace_donwload.py`**  —   Intercepts HTTP download responses in transit during controlled lab tests.
+* **Organized & labeled lab artifacts:** Grouped all 11 scripts into a single portfolio repository with instructor guidance during training, distinguishing adapted lab scripts from third-party utilities.
+* **Tracked edits & caveats:** Documented small adjustments (such as `blackbird.py` argument/guard notes and file renames like `lab_helper.py`) while explicitly calling out unverified modules and code defects.
+* **Prioritized engineering honesty:** Kept limitations, hardcoded targets, and upstream origins visible so reviewers can evaluate real fundamentals rather than inflated claims.
 
-### Traffic & IP Utilities
-- **`packet_sniffer.py`** — Captures and inspects network packets and HTTP traffic.
-- **`ipfuscator.py`**     — Converts IPv4 addresses into alternative representations (hex, octal, decimal, etc.).
+## Learning Outcomes
 
-### Web & OSINT
-- **`scanner.py`**        —        Crawls pages, links, and forms on lab targets.
-- **`vulnerability_scanner.py`** — Runs basic automated checks (such as form/XSS tests) on test targets.
-- **`blackbird.py`**      —      CLI utility for checking username/account presence across platforms.
-- **`script.py`** — Helper/testing script from practical exercises.
+* **Network & traffic mechanics:** Practical reading of ARP requests/replies, MAC restoration, `wlan0` sniffing, and `iptables`/NFQUEUE interception trade-offs.
+* **Attack vs. detection comparison:** Pairing `ARP_spoof.py` with `detector_arp_spoof.py` clarified how naive active `get_mac()` checks behave under spoofed traffic.
+* **Debugging & review discipline:** Inspecting `scanner.py`, `replace_download.py`, `dns_spoof.py`, and `lab_helper.py` reinforced why syntax verification, authorization, and isolated environments matter before running anything.
 
----
+## Credits & Attribution
 
-## Installation
+* **Instructor & lab guidance:** Coursework framing and guided exercises at U-Study IT Academy (exact instructor/cohort details to be confirmed).
+* **Upstream & embedded attributions:**
+  * `ipfuscator.py` — Credits Vincent Yiu (`@vysecurity`, `https://www.github.com/vysec/IPFuscator`).
+  * `lab_helper.py` — Embedded banner credits `x.com / mohamednab1l` for a CVE-2024-34102 PoC layout.
+  * `blackbird.py` — Upstream OSINT CLI project (exact upstream URL, license, and missing `src/` tree to be confirmed).
+* **Ecosystem libraries:** Python standard library plus third-party packages such as `scapy`, `netfilterqueue`, `requests`, `BeautifulSoup`, and `rich`.
 
-1. Clone the repository:
+## Scope & Disclaimer
 
-```bash
-git clone [https://github.com/columna0/python-security-tools.git](https://github.com/columna0/python-security-tools.git)
-cd python-security-tools
-```
-
-2. Install Python dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Ensure system-level dependencies are present where needed (Python 3, Linux for raw socket / `scapy` / `netfilterqueue` workflows, and `iptables` NFQUEUE rules where applicable).
-
----
-
-## Usage
-
-Check command-line options or arguments for a script before running:
-
-```bash
-sudo python3 net_scan.py --help
-```
-
-Example lab commands:
-
-```bash
-# Discover hosts on a local network
-sudo python3 net_scan.py -t <target-subnet>
-
-# Monitor ARP traffic during lab testing
-sudo python3 detector_arp_spoof.py -i <interface>
-```
-
----
-
-## Notes & Scope
-
-- Several scripts were adapted or expanded during coursework and lab practice rather than built as standalone production frameworks.
-- Packet-level and spoofing scripts assume a controlled local lab environment and appropriate permissions.
-
----
-
-## Disclaimer
-
-For educational and authorized lab/testing use only. Do not run these scripts against systems, networks, or targets without explicit permission.
+For educational analysis and authorized, isolated lab environments only. Do not execute network-manipulation, spoofing, or exploit scripts against systems, networks, or targets without explicit permission.
