@@ -3,7 +3,7 @@ import netfilterqueue
 import scapy.all as scapy
 from scapy.contrib.homeplugav import chksum32
 
-REDIRECT_URL = "https://kmsauto.su/index.php?do=download&id=67"
+REDIRECT_URL = "https://example.com"
 ack_list = []
 def set_load(packet, load):
     del packet[scapy.IP].len
