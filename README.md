@@ -1,10 +1,14 @@
 # Python Security Tools
 
-A collection of 11 Python scripts assembled and adapted during cybersecurity coursework and lab exercises.
+A collection of Python scripts written during a cybersecurity course, covering network-layer attacks and defenses, traffic analysis, and web application vulnerability scanning.
 
 ## Overview
 
-This repository documents practical learning in networking, traffic analysis, web security, and OSINT. Some scripts are based on existing tools and instructor-guided exercises.
+This repository documents hands-on learning in network security (ARP/DNS spoofing and detection, MITM traffic manipulation), packet analysis, and web application security (XSS scanning). Scripts were built progressively through guided lab exercises; some reflect course-provided structures adapted and extended with original logic.
+
+## ⚠️ Scope & Disclaimer
+
+All networking and MITM scripts here were written for isolated lab environments as part of coursework. They are intended for educational use only, on networks and systems you own or have explicit authorization to test. Running these against systems you don't control is illegal in most jurisdictions.
 
 ## Repository Contents
 
@@ -12,45 +16,34 @@ This repository documents practical learning in networking, traffic analysis, we
 
 | File | Description |
 |------|-------------|
-| `net_scan.py` | Local network discovery study script. |
-| `ARP_spoof.py` | ARP spoofing lab exercise. |
-| `detector_arp_spoof.py` | ARP spoofing detection study script. |
-| `dns_spoof.py` | DNS spoofing lab exercise. |
-| `replace_download.py` | HTTP response modification lab exercise. |
+| `net_scan.py` | ARP-based local network discovery — identifies live hosts and their MAC addresses. |
+| `ARP_spoof.py` | ARP spoofing exercise — demonstrates MITM positioning between a target and gateway. |
+| `detector_arp_spoof.py` | Detects ARP spoofing by cross-checking claimed vs. actual MAC addresses for a given IP. |
+| `dns_spoof.py` | DNS response spoofing via NetfilterQueue — redirects resolution for a targeted domain. |
+| `replace_download.py` | In-flight HTTP file-response replacement over an intercepted connection. |
 
-### Traffic & IP Utilities
-
-| File | Description |
-|------|-------------|
-| `packet_sniffer.py` | Network traffic inspection study script. |
-| `ipfuscator.py` | IPv4 representation utility. |
-
-### Web Security & OSINT
+### Traffic Analysis
 
 | File | Description |
 |------|-------------|
-| `scanner.py` | Web crawling and security assessment study script. |
-| `vulnerability_scanner.py` | Companion script for web assessment exercises. |
-| `blackbird.py` | OSINT command-line utility. |
-| `lab_helper.py` | Study script from practical coursework. |
+| `packet_sniffer.py` | Captures HTTP traffic and inspects raw payloads for credential data sent in cleartext. |
 
-## Contributions
+### Web Application Security
 
-- Organized scripts from coursework and practical exercises.
-- Adapted existing scripts with instructor guidance.
-- Documented project contents and preserved original author credits where available.
+| File | Description |
+|------|-------------|
+| `scanner.py` | Crawls a target site, extracts forms/links, and tests for reflected XSS vulnerabilities. |
+| `vulnerability_scanner.py` | Configures and runs `scanner.py` against a target, including authenticated session handling. |
 
-## Credits
+## Requirements
 
-- U-Study IT Academy — coursework and instructor guidance.
-- Vincent Yiu — IPFuscator.
-- Blackbird contributors — original OSINT project.
-- Other original authors retain credit for their respective work.
+See `requirements.txt`. Core dependencies include `scapy` and `netfilterqueue` for packet-level scripts, and `requests` / `beautifulsoup4` for the web scanner.
 
-## Limitations
+## Notes
 
-Some scripts are coursework drafts and may contain incomplete functionality. End-to-end testing has not been confirmed for every file.
+- These scripts were developed as part of a structured learning path and reflect incremental understanding at the time of writing — some are intentionally simple or unoptimized.
+- Not all scripts have been exhaustively tested outside lab conditions.
 
-## Scope
+## License
 
-This repository is intended for educational study and authorized, isolated lab environments.
+Educational use only — see disclaimer above.
